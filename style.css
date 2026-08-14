@@ -350,7 +350,22 @@ a {
   position: relative;
 }
 .hero-inner {
-  max-width: 920px;
+  max-width: 600px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+  .hero-inner {
+    max-width: none;
+  }
 }
 .hero-eyebrow {
   font-size: var(--text-sm);
@@ -367,11 +382,12 @@ a {
   background: var(--color-text-muted);
 }
 .hero-title {
-  font-size: var(--text-hero);
+  font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   margin-bottom: var(--space-6);
+  word-break: keep-all;
 }
 .accent {
   color: var(--color-accent);
@@ -390,6 +406,95 @@ a {
   flex-wrap: wrap;
   gap: var(--space-3);
 }
+/* ---------- Hero orbit stage ---------- */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+  touch-action: none;
+}
+.orbit {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(86px, 22vw, 132px);
+  height: clamp(115px, 29vw, 176px);
+  margin: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transform-origin: center center;
+  will-change: transform;
+  /* subtle inner highlight to read as a card */
+}
+.orbit-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(
+    oklch(1 0 0 / 0.10) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.stage-glow {
+  position: absolute;
+  inset: 12% 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--color-accent-soft) 0%,
+    transparent 65%
+  );
+  filter: blur(20px);
+  z-index: -1;
+}
+
+/* Generative orbit covers (mirror work-cover palette) */
+.orbit-item[data-cover='1'] {
+  background: radial-gradient(circle at 78% 30%, oklch(0.7 0.14 60) 0%, transparent 42%),
+    linear-gradient(135deg, #2b2622 0%, #3d342c 100%);
+}
+.orbit-item[data-cover='2'] {
+  background: repeating-linear-gradient(90deg, #1f3a34 0 14px, transparent 14px 28px),
+    linear-gradient(160deg, #16302b, #0f1f1c);
+}
+.orbit-item[data-cover='3'] {
+  background: conic-gradient(from 210deg at 30% 40%, #c0442b, #e8a23a, #1b1a18, #c0442b);
+}
+.orbit-item[data-cover='4'] {
+  background: linear-gradient(120deg, #1b1a18 0 45%, #f6f4ef 45% 55%, #1b1a18 55% 100%);
+}
+.orbit-item[data-cover='5'] {
+  background: radial-gradient(circle at 50% 120%, #6b8e4e 0%, transparent 60%),
+    linear-gradient(180deg, #efe9dc, #d8cfb8);
+}
+.orbit-item[data-cover='6'] {
+  background: radial-gradient(circle at 30% 30%, #5b8def 0%, transparent 50%),
+    linear-gradient(150deg, #141b3a, #2a2150);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-item {
+    opacity: 0;
+  }
+  .orbit-item:nth-child(-n + 3) {
+    opacity: 1;
+  }
+}
+
 .hero-meta {
   margin-top: var(--space-16);
   display: flex;
